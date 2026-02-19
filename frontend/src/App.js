@@ -2,15 +2,16 @@ import React, { useState } from 'react';
 import './App.css';
 
 function App() {
-  // 1. Setting up the Robot's Memory (State)
-  // It starts totally blank!
+  // 1. The Robot's Memory (State) just got bigger!
   const [resumeData, setResumeData] = useState({
     fullName: '',
     email: '',
-    jobTitle: ''
+    jobTitle: '',
+    summary: '',     // Added this!
+    experience: ''   // Added this!
   });
 
-  // 2. The function that updates the memory every time you press a key
+  // 2. The memory updater stays exactly the same
   const handleChange = (event) => {
     setResumeData({ 
       ...resumeData, 
@@ -39,20 +40,50 @@ function App() {
           <label>Target Job Title:</label>
           <input type="text" name="jobTitle" onChange={handleChange} placeholder="e.g. Lead Journalist" />
         </div>
+
+        {/* NEW: The Big Text Boxes! */}
+        <div className="input-group">
+          <label>Professional Summary:</label>
+          <textarea name="summary" onChange={handleChange} rows="4" placeholder="Tell us about yourself..."></textarea>
+        </div>
+
+        <div className="input-group">
+          <label>Work Experience:</label>
+          <textarea name="experience" onChange={handleChange} rows="6" placeholder="Where have you worked?"></textarea>
+        </div>
+
       </div>
 
       {/* RIGHT SIDE: The Live Preview */}
       <div className="preview-section">
         <h2>📄 Live Preview</h2>
         
-        {/* This looks like a piece of paper! */}
         <div className="resume-paper">
-          {/* We tell React to print whatever is in its memory here */}
-          <h1>{resumeData.fullName || 'Your Name Here'}</h1>
-          <h3>{resumeData.jobTitle || 'Your Target Job'}</h3>
-          <p>{resumeData.email || 'Your Email Address'}</p>
-        </div>
+          {/* Header section */}
+          <div className="resume-header">
+            <h1>{resumeData.fullName || 'Your Name Here'}</h1>
+            <h3>{resumeData.jobTitle || 'Your Target Job'}</h3>
+            <p>{resumeData.email || 'Your Email Address'}</p>
+          </div>
 
+          <hr/> {/* A nice line to separate the header */}
+
+          {/* New Summary Section */}
+          <div className="resume-body-section">
+            <h4>Summary</h4>
+            <p>{resumeData.summary || 'Your professional summary will appear here.'}</p>
+          </div>
+
+          {/* New Experience Section */}
+          <div className="resume-body-section">
+            <h4>Experience</h4>
+            {/* The 'white-space' trick keeps your paragraph breaks! */}
+            <p style={{ whiteSpace: 'pre-wrap' }}>
+              {resumeData.experience || 'Your work experience will appear here.'}
+            </p>
+          </div>
+
+        </div>
       </div>
 
     </div>
